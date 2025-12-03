@@ -1,0 +1,29 @@
+[
+  {
+    "model": "gestorCursos.curso",
+    "pk": 1,
+    "fields": {
+      "nombre": "Matem\u00e1ticas",
+      "descripcion": "Curso de matem\u00e1ticas b\u00e1sicas",
+      "codigo": "MAT101"
+    }
+  },
+  {
+    "model": "gestorCursos.curso",
+    "pk": 2,
+    "fields": {
+      "nombre": "Historia",
+      "descripcion": "Historia universal",
+      "codigo": "HIS101"
+    }
+  },
+  {
+    "model": "gestorCursos.curso",
+    "pk": 3,
+    "fields": {
+      "nombre": "Ciencia",
+      "descripcion": "Ciencias naturales",
+      "codigo": "CIE101"
+    }
+  }
+]

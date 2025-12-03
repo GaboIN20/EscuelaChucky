@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block extra_head %}
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.4/css/jquery.dataTables.min.css">
+{% endblock %}
+{% block content %}
+<h2>Alumnos</h2>
+<a class="btn btn-success mb-3" href="{% url 'alumno_create' %}">Agregar Alumno</a>
+<table id="alumno-table" class="display">
+  <thead>
+    <tr><th>Nombre</th><th>Apellidos</th><th>Curso</th><th>Creado por</th><th>Fecha Nac.</th><th>Acciones</th></tr>
+  </thead>
+  <tbody>
+    {% for a in object_list %}
+    <tr>
+      <td>{{ a.nombre }}</td>
+      <td>{{ a.apellidos }}</td>
+      <td>{{ a.curso.nombre }}</td>
+      <td>{{ a.creador.username }}</td>
+      <td>{{ a.fecha_nacimiento }}</td>
+      <td>
+        <a href="{% url 'alumno_update' a.pk %}">Editar</a>
+        {% if user.is_superuser %}
+         | <a href="{% url 'alumno_delete' a.pk %}">Eliminar</a>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
+{% block extra_js %}
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+<script>
+$(document).ready(function(){
+  $('#alumno-table').DataTable();
+});
+</script>
+{% endblock %}

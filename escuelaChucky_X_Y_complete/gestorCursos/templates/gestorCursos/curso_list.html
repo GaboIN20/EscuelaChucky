@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block extra_head %}
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.4/css/jquery.dataTables.min.css">
+{% endblock %}
+{% block content %}
+<h2>Cursos</h2>
+{% if user.is_superuser or user.is_admin_user %}
+  <a class="btn btn-success mb-3" href="{% url 'curso_create' %}">Agregar Curso</a>
+{% endif %}
+<table id="curso-table" class="display">
+  <thead>
+    <tr><th>Nombre</th><th>Código</th><th>Descripción</th><th>Acciones</th></tr>
+  </thead>
+  <tbody>
+    {% for c in object_list %}
+    <tr>
+      <td>{{ c.nombre }}</td>
+      <td>{{ c.codigo }}</td>
+      <td>{{ c.descripcion|truncatechars:80 }}</td>
+      <td>
+        {% if user.is_superuser or user.is_admin_user %}
+          <a href="{% url 'curso_update' c.pk %}">Editar</a> |
+          <a href="{% url 'curso_delete' c.pk %}">Eliminar</a>
+        {% else %}
+          -
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
+{% block extra_js %}
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+<script>
+$(document).ready(function(){
+  $('#curso-table').DataTable();
+});
+</script>
+{% endblock %}
